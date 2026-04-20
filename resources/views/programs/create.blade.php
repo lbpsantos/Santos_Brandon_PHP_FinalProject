@@ -1,0 +1,49 @@
+@extends('layouts.app')
+
+@section('title', 'Create Program')
+
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Create New Program</h5>
+            </div>
+            <div class="card-body">
+                <form action="{{ route('programs.store') }}" method="POST">
+                    @csrf
+
+                    <div class="mb-3">
+                        <label for="code" class="form-label">Program Code</label>
+                        <input type="text" class="form-control @error('code') is-invalid @enderror" id="code" name="code" value="{{ old('code') }}" required>
+                        @error('code')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Program Title</label>
+                        <input type="text" class="form-control @error('title') is-invalid @enderror" id="title" name="title" value="{{ old('title') }}" required>
+                        @error('title')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="years" class="form-label">Number of Years</label>
+                        <input type="number" class="form-control @error('years') is-invalid @enderror" id="years" name="years" value="{{ old('years') }}" min="1" max="10" required>
+                        @error('years')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Create Program</button>
+                        <a href="{{ route('programs.index') }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
