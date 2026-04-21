@@ -14,12 +14,13 @@ class ProgramRequest extends FormRequest
     /**
      * Determine if user is authorized to make this request
      * Only staff and admin can create/update programs
+     * Middleware already ensures authentication and role
      * 
      * @return bool True if user can manage academics
      */
     public function authorize(): bool
     {
-        return auth()->check() && auth()->user()->canManageAcademics();
+        return auth()->user()->canManageAcademics();
     }
 
     /**
