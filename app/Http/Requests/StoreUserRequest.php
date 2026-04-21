@@ -13,13 +13,14 @@ class StoreUserRequest extends FormRequest
 {
     /**
      * Determine if user is authorized to make this request
-     * Only authenticated admin users can create new users
+     * Only admin users can create new users
+     * Middleware already ensures authentication and admin role
      * 
-     * @return bool True if user is authenticated admin
+     * @return bool True if user is admin
      */
     public function authorize(): bool
     {
-        return auth()->check() && auth()->user()->isAdmin();
+        return auth()->user()->isAdmin();
     }
 
     /**

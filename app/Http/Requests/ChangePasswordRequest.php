@@ -13,13 +13,13 @@ class ChangePasswordRequest extends FormRequest
 {
     /**
      * Determine if user is authorized to make this request
-     * Only authenticated users can change their password
+     * Middleware already ensures user is authenticated
      * 
-     * @return bool True if user is authenticated
+     * @return bool Always true since middleware protects this route
      */
     public function authorize(): bool
     {
-        return auth()->check();
+        return true;
     }
 
     /**

@@ -15,16 +15,12 @@ class AuthController extends Controller
 {
     /**
      * Display the login form
-     * Redirects authenticated users to home
+     * Only accessible to unauthenticated users via 'guest' middleware
      * 
      * @return \Illuminate\View\View The login view
      */
     public function showLoginForm()
     {
-        if (Auth::check()) {
-            return redirect()->route('home');
-        }
-
         return view('auth.login');
     }
 
